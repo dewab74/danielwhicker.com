@@ -13,6 +13,9 @@ home_title: "Homelab, automation and side projects"
 # Paste the code from Google Search Console here if verifying by meta tag.
 google_site_verification: ""
 
+# Page view counts with GoatCounter (no cookies). Empty switches counting off.
+goatcounter_code: dwhicker
+
 markdown: kramdown
 kramdown:
   input: GFM

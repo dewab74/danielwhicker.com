@@ -35,5 +35,10 @@
 <footer class="site-footer">
     <div class="wrap">&copy; {{ 'now' | date: '%Y' }} Daniel Whicker. Opinions are my own.</div>
 </footer>
+{% if site.goatcounter_code and site.goatcounter_code != "" %}
+<script data-goatcounter="https://{{ site.goatcounter_code }}.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+{% endif %}
 </body>
 </html>

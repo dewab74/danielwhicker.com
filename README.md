@@ -3,8 +3,8 @@
 Source for [danielwhicker.com](https://danielwhicker.com), a small static blog
 about the projects I build and what they're good for.
 
-It is plain Jekyll with no plugins and no JavaScript beyond an optional
-click-to-load comment widget, so GitHub Pages can build it as is.
+It is plain Jekyll with no plugins, so GitHub Pages can build it as is. The only
+JavaScript is a page view counter and an optional click-to-load comment widget.
 
 ## Status
 
@@ -52,6 +52,10 @@ again. Edits made in GitHub's web editor skip the hook, so set it by hand there.
 Site settings live in `_config.yml`. Comments are off until the `comments`
 block there is filled in (see the comments in that file). A post can opt out
 with `comments: false`.
+
+Page views are counted by [GoatCounter](https://www.goatcounter.com) when
+`goatcounter_code` is set. The script is pinned to a version with an integrity
+hash, and local previews are not counted.
 
 ## Search and link previews
 
