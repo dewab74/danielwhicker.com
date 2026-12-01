@@ -83,3 +83,11 @@ repos:
         language: script
         pass_filenames: false
         always_run: true
+      - id: theme-kit-tracked
+        name: Every vendored theme kit file is tracked
+        entry: >-
+          bash -c 'u=$(git ls-files --others --ignored --exclude-standard -- assets/theme);
+          [ -z "$u" ] || { printf "Ignored theme kit files (fix .gitignore):\n%s\n" "$u"; exit 1; }'
+        language: system
+        pass_filenames: false
+        always_run: true

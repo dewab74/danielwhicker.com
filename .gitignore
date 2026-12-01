@@ -48,3 +48,10 @@ _drafts/
 _site/
 .jekyll-cache/
 .sass-cache/
+
+# ---- Theme kit -------------------------------------------------------------
+# A global "Icon?" rule (meant for macOS Icon\r files) also matches "icons/" on
+# a case-insensitive disk, which silently left the vendored Lucide licence
+# untracked. Keep the whole kit copy tracked; the theme-kit-tracked hook checks.
+!assets/theme/icons/
+!assets/theme/icons/**
