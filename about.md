@@ -25,15 +25,22 @@ for a while, The Abyss. I didn't get a PC until I started at UT in 1992, a Packa
 Bell 386sx20, and that's where I discovered Linux. In 1992! Slackware 0.99-something,
 I believe.
 
-I'm a terminal nerd. Given a GUI way or a TUI way to do something, I'll usually
-pick the TUI. I started with `screen` on vt100 terminals hooked up to old Sun
-SPARCstations (the 1, IPC, IPX), and I never grew up much past that. I even worked
-for Sun, before Oracle borked them. I live in iTerm2. I've tried Ghostty, Wave and
-the rest, and their biggest fault is that they're not iTerm2.
+I'm a terminal nerd, and a self-professed Unix nerd. Given a GUI way or a TUI way to do
+something, I'll usually pick the TUI. I started with `screen` on vt100 terminals hooked
+up to old Sun SPARCstations (the 1, IPC, IPX), and I never grew up much past that. I
+even worked for Sun, before Oracle borked them. I live in iTerm2. I've tried Ghostty,
+Wave and the rest, and their biggest fault is that they're not iTerm2.
 
-At home I run a lot more than a house needs: Uptime Kuma, Home Assistant, HomeKit
-(we're an Apple household), and an arcade cabinet that got its own automation. Most
-of what's on this site started there.
+Yes, I live in an Apple household, but that's a direct result of macOS being refactored
+from NeXT. My first Mac was the very first G4 Mac mini, running Mac OS X 10.3, I think.
+Unix underpinnings with desktop-class apps fit my needs fairly well, so I replaced my
+Dell laptop running Fedora Linux with a G4 PowerBook. Intel Macs were a game changer at
+the time, because I could run most of my Windows and Linux needs in VMs. Nowadays I
+don't feel like the desktop platform matters very much, but we're still an Apple home.
+
+At home I run a lot more than a house needs: Uptime Kuma, Home Assistant, HomeKit,
+and an arcade cabinet that got its own automation. Most of what's on this site started
+there.
 
 ## Outside work
 
