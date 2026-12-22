@@ -4,7 +4,7 @@ Source for [danielwhicker.com](https://danielwhicker.com), a small static blog
 about the projects I build and what they're good for.
 
 It is plain Jekyll with no plugins, so GitHub Pages can build it as is. The only
-JavaScript is a page view counter and an optional click-to-load comment widget.
+JavaScript is a page view counter and an optional comment widget.
 
 ## Status
 
