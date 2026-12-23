@@ -11,6 +11,14 @@ layout: null
     <url>
         <loc>{{ '/about/' | absolute_url }}</loc>
     </url>
+    <url>
+        <loc>{{ '/archive/' | absolute_url }}</loc>
+    </url>
+    {%- for post in site.archive %}
+    <url>
+        <loc>{{ post.url | absolute_url }}</loc>
+    </url>
+    {%- endfor %}
     {%- for post in site.posts %}
     <url>
         <loc>{{ post.url | absolute_url }}</loc>

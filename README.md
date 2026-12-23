@@ -39,6 +39,11 @@ is what makes it appear. The source is visible in the repo before then.
 `_drafts/` is git-ignored on purpose, so an unreviewed draft cannot reach the
 remote by accident.
 
+### The archive
+
+Old posts live in `_archive/`. They are listed at `/archive/`, linked from the
+footer, and left off the home page and the feed.
+
 ### Editing a published post
 
 A post that is already out shows "Last edited" at the top once `last_edited` is

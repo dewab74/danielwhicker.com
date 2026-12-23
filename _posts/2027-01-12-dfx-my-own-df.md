@@ -30,16 +30,17 @@ and play it with <code>asciinema play</code>.</figcaption>
 ## Why Not Use What's Out There?
 
 I had [duf] and [dysk] installed, and they're both good tools. On my Mac, though, they didn't do
-what I wanted:
+what I wanted.
 
-- **Too much junk.** Both listed things I don't care about, like the Recovery volume. dysk also
-  listed my iOS simulator runtimes.
-- **I couldn't filter it out in duf.** The version I have (0.9.1) ignores `-hide-mp`, and
-  `-only-mp` only seems to match `/`.
-- **The same numbers over and over.** APFS volumes that share a container all report the same used
-  space, so I couldn't tell what any one of them was holding. macOS `df` gets this right.
-- **I couldn't make them look how I wanted.** duf has a few built-in themes, dysk has no theme
-  option, and neither has a config file to save my settings in.
+Both listed things I don't care about, like the Recovery volume, and dysk threw in my iOS
+simulator runtimes too. I couldn't filter them out in duf. The version I have (0.9.1) ignores
+`-hide-mp`, and `-only-mp` only seems to match `/`.
+
+APFS volumes that share a container all reported the same used space, so I couldn't tell what any
+one of them was holding. macOS `df` gets this right.
+
+Then there's looks. duf has a few built-in themes, dysk has no theme option, and neither has a
+config file to save my settings in.
 
 ## What I Asked For
 

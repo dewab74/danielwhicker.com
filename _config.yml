@@ -21,6 +21,18 @@ kramdown:
   input: GFM
   syntax_highlighter: rouge
 permalink: /:year/:month/:title/
+
+# Old posts, listed at /archive/ and kept off the home page and the feed.
+collections:
+  archive:
+    output: true
+    permalink: /archive/:name/
+defaults:
+  - scope:
+      path: ""
+      type: archive
+    values:
+      layout: post
 plugins: []
 
 exclude:

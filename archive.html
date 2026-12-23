@@ -1,0 +1,24 @@
+---
+layout: default
+title: Archive
+description: "Posts from 2014, kept for the record."
+permalink: /archive/
+---
+{% include hero.html title="Archive" lede="Things I wrote in 2014. The products, prices and screens have moved on since." %}
+
+<div class="wrap">
+    <h2 class="sr-only">Archived posts</h2>
+    {% assign archived = site.archive | sort: 'date' | reverse %}
+    <ul class="post-list">
+        {% for post in archived %}
+        <li class="entry"{% if post.accent %} data-accent="{{ post.accent }}"{% endif %}>
+            <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            <div>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+                {% if post.description %}<p class="entry-summary">{{ post.description | escape }}</p>{% endif %}
+                <span class="topic">{% include kicker.html accent=post.accent %}</span>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>

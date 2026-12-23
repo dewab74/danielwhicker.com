@@ -459,7 +459,8 @@ switch:
 
 ## Closing
 
-Next time, one from the archives: getting your TripIt plans into your calendar.
+That's all I have queued up for now. If you want to see what I was writing back in 2014, it's
+in the [archive]({{ '/archive/' | relative_url }}).
 
 [Akamatis mmWave presence sensors]: https://www.amazon.com/dp/B0GKZ18Q86?tag=kellywhickerc-20
 [Bermuda]: https://github.com/agittins/bermuda
