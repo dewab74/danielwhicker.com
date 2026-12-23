@@ -235,8 +235,8 @@ weekend.
 
 ## Closing
 
-How I ended up on Flux is a story for the next post. It starts with a one-line fix and thirty-odd
-apps.
+Next up is a side project: I wrote my own `df`. After that it's back to the cluster, and how I
+ended up on Flux.
 
 ## Links
 

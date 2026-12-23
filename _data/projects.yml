@@ -57,3 +57,10 @@ packer:
   note: >-
     Packer templates for Proxmox. It expects my kind of plumbing (a secrets
     manager, a private CA and a local mirror), so read it before you run it.
+
+dfx:
+  name: dfx
+  repo: dewab-org/dfx
+  download: Download dfx
+  note: >-
+    macOS and Linux, amd64 and arm64. Or use Homebrew, below.
