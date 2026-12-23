@@ -14,8 +14,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "homelab"))
 from proxmox import THEMES  # noqa: E402
 
-for chart in ("flow", "decision"):
+for chart in sys.argv[1:] or ("flow", "decision"):
     source = Path(f"{chart}.mmd").read_text()
+    # A "%% padding: N" line in the chart sets the gap between blocks.
+    pad = re.search(r"^%% padding: (\d+)", source, re.M)
     for name, c in THEMES.items():
         with tempfile.TemporaryDirectory() as tmp:
             mmd, cfg, svg = Path(tmp, "c.mmd"), Path(tmp, "c.json"), Path(tmp, "c.svg")
@@ -24,7 +26,7 @@ for chart in ("flow", "decision"):
                 "theme": "base",
                 "htmlLabels": False,
                 "fontFamily": "Helvetica, Arial, sans-serif",
-                "block": {"padding": 32},
+                "block": {"padding": int(pad.group(1)) if pad else 32},
                 "themeCSS": "rect, polygon, path { filter: none !important; } rect.label-container { rx: 8px; ry: 8px; }",
                 "flowchart": {"htmlLabels": False, "wrappingWidth": 320, "nodeSpacing": 30, "rankSpacing": 26, "padding": 10},
                 "themeVariables": {"lineColor": c["line"], "textColor": c["text"],

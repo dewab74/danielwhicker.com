@@ -1,12 +1,34 @@
-flowchart TB
-  inet(["Internet"]) --> fw["OPNsense<br/>firewall"]
-  fw -->|"published services"| dmz
-  fw --> home(["Inside networks"])
-  subgraph dmz["DMZ VLAN"]
-    subgraph edges["Edge proxies"]
-      ep1["edge-proxy-1"] ~~~ ep2["edge-proxy-2"]
-    end
-    subgraph jump["SSH bastions"]
-      b1["bastion-1"] ~~~ b2["bastion-2"]
-    end
-  end
+block-beta
+%% padding: 18
+  columns 6
+  inet("The internet"):4 me("Me, away<br/>from home"):2
+  fw("OPNsense<br/>blocklists, CrowdSec, Suricata"):4 space:2
+  v1("Floating address<br/>web"):2 v2("Floating address<br/>SSH"):2 ts("Tailscale"):2
+  e1("proxy 1") e2("proxy 2") b1("bastion 1") b2("bastion 2") d1("dns01") d2("dns02")
+  s("Published<br/>services"):2 h("Inside hosts"):2 n("Home networks"):2
+  inet --> fw
+  me --> ts
+  fw --> v1
+  fw --> v2
+  v1 --> e1
+  v1 -.-> e2
+  v2 --> b1
+  v2 -.-> b2
+  ts --> d1
+  ts --> d2
+  e1 --> s
+  e2 -.-> s
+  b1 --> h
+  b2 -.-> h
+  d1 --> n
+  d2 --> n
+  classDef out fill:@cp@,stroke:@cp@,color:@on@
+  classDef wall fill:@bar@,stroke:@vm_edge@,color:@bar_text@
+  classDef vip fill:@wk@,stroke:@wk@,color:@on@
+  classDef node fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  classDef dest fill:@panel@,stroke:@vm_edge@,color:@text@
+  class inet,me out
+  class fw wall
+  class v1,v2,ts vip
+  class e1,e2,b1,b2,d1,d2 node
+  class s,h,n dest
