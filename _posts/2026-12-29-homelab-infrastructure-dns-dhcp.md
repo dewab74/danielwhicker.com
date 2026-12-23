@@ -110,22 +110,23 @@ Most are only good for 30 days, so all of this has to renew on its own.
 
 A private CA is only useful if things trust it. I have Ansible playbooks that distribute and update
 the CA and intermediate certificates to the various places I need them, including every Linux host
-(Proxmox nodes too) and my Macs. The Macs make me run one command in person, because Apple says so.
+(Proxmox nodes too) and my Macs. The Macs make me do the last step in person, because Apple says so.
 
 Containers don't care what the host trusts. In k3s, [trust-manager] publishes my CA bundle to the
 namespaces that ask for it, and the containers mount it. That, [cert-manager] and [external-dns]
 will probably get their own k3s post.
 
-For everything else, there's an internal web page with the certificates in various formats. It has a
-profile for iPhone and iPad, files for Windows with a command to copy and paste, and PEM bundles for
-Linux.
+For everything else, there's an internal web page with the certificates in various formats, and
+install steps for iPhone and iPad, Apple TV, Mac, Windows and Linux, with commands to copy and
+paste.
 
 <figure>
 <img src="{{ '/assets/img/homelab/ca-page.jpg' | relative_url }}"
-  width="946" height="588" loading="lazy"
-  alt="The internal CA certificates page, with download cards for PEM trust stores, for Mac,
-  iPhone and iPad, and for Windows, including a certutil command.">
-<figcaption>Pick a platform, grab a file.</figcaption>
+  width="1000" height="1254" loading="lazy"
+  alt="The internal CA certificates page, with cards for PEM trust stores, iPhone and iPad and
+  Apple TV, then Mac instructions with commands to download, check and trust the root
+  certificates.">
+<figcaption>Pick a platform, follow along.</figcaption>
 </figure>
 
 step-ca also signs SSH host certificates for my Linux boxes. Each one keeps its own keys, gets them
