@@ -1,0 +1,22 @@
+block-beta
+%% padding: 16
+  columns 4
+  a("Sunday, a push,<br/>or me") b("Read the<br/>list") c("Find the<br/>upstream version") d("BuildKit: fresh<br/>base, no cache")
+  r("Watchtower or<br/>k3s picks it up") p("Push usual tag<br/>and dated one") s("Scan and<br/>count") t{{"Builds and<br/>passes?"}}
+  space:3 x("Stop. Old image<br/>stays put")
+  a --> b
+  b --> c
+  c --> d
+  d --> t
+  t --> s
+  s --> p
+  p --> r
+  t -- "no" --> x
+  classDef q fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  classDef work fill:@wk@,stroke:@wk@,color:@on@
+  classDef good fill:@cp@,stroke:@cp@,color:@on@
+  classDef exit fill:@bar@,stroke:@vm_edge@,color:@bar_text@
+  class t q
+  class b,c,d,s,p work
+  class a,r good
+  class x exit

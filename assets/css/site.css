@@ -454,6 +454,16 @@ main {
     border-radius: var(--radius-large);
 }
 
+/* A little picture sitting on the same line as a heading. */
+.post-body img.heading-icon {
+    display: inline-block;
+    width: 1.7em;
+    height: 1.7em;
+    margin-left: 0.25em;
+    border-radius: 0;
+    vertical-align: -0.45em;
+}
+
 /* Screenshots are mostly dark on dark, so give them an edge. */
 .post-body img[src$=".png"],
 .post-body img[src$=".gif"] {
