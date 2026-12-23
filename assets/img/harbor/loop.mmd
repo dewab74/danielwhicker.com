@@ -1,0 +1,17 @@
+block-beta
+%% padding: 20
+  columns 4
+  build("Weekly<br/>rebuild") test("Smoke test<br/>and scan") reg("GHCR, then<br/>Harbor") run("Roll out")
+  ai("AI and I<br/>fix it") watch("Monday<br/>watch") space:2
+  build --> test
+  test --> reg
+  reg --> run
+  reg --> watch
+  watch --> ai
+  ai --> build
+  classDef top fill:@cp@,stroke:@cp@,color:@on@
+  classDef op fill:@wk@,stroke:@wk@,color:@on@
+  classDef dest fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  class build top
+  class test,reg,watch op
+  class run,ai dest
