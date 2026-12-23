@@ -1,0 +1,31 @@
+block-beta
+%% padding: 40
+  columns 2
+  a{{"Anything fixable?"}} x1("Stay on upstream")
+  b{{"Fixed in a newer<br/>upstream tag?"}} x2("Just bump the tag")
+  c{{"Can I fix it<br/>myself?"}} x3("Live with it for now")
+  r("Write a recipe:<br/>upgrade or recompile") space
+  t{{"Builds and<br/>passes tests?"}} x4("Back to the recipe")
+  m("AI rewrites the chart<br/>or compose file") space
+  u{{"Upstream just<br/>as clean now?"}} x5("Go home to upstream,<br/>delete the rebuild")
+  k("Keep rebuilding<br/>every week") space
+  a -- "no" --> x1
+  b -- "yes" --> x2
+  c -- "no" --> x3
+  t -- "no" --> x4
+  u -- "yes" --> x5
+  a -- "yes" --> b
+  b -- "no" --> c
+  c -- "yes" --> r
+  r --> t
+  t -- "yes" --> m
+  m --> u
+  u -- "no" --> k
+  classDef q fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  classDef work fill:@wk@,stroke:@wk@,color:@on@
+  classDef good fill:@cp@,stroke:@cp@,color:@on@
+  classDef exit fill:@bar@,stroke:@vm_edge@,color:@bar_text@
+  class a,b,c,t,u q
+  class r,m work
+  class k good
+  class x1,x2,x3,x4,x5 exit
