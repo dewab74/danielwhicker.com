@@ -454,6 +454,14 @@ main {
     border-radius: var(--radius-large);
 }
 
+.post-body video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-large);
+    border: 1px solid var(--color-border);
+}
+
 /* A little picture sitting on the same line as a heading. */
 .post-body img.heading-icon {
     display: inline-block;

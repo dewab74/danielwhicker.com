@@ -159,6 +159,17 @@ can be opened more than once.
 It slices for [my new K2]({% post_url 2026-12-09-first-3d-printer-floppy-case-pegs %})
 with no supports. It printed fine, although it still needs some refinement.
 
+<figure>
+<video controls muted loop playsinline preload="metadata" width="960" height="540"
+  poster="{{ '/assets/img/smoke-listener/case-timelapse.jpg' | relative_url }}"
+  aria-label="Timelapse of the case printing on the K2. The back plate and the shell grow layer
+  by layer until the shell shows its vent slots.">
+  <source src="{{ '/assets/img/smoke-listener/case-timelapse.mp4' | relative_url }}"
+    type="video/mp4">
+</video>
+<figcaption>The case printing, sped way up. Press play.</figcaption>
+</figure>
+
 Here are the STL files. GitHub shows each one in 3D before you download it.
 
 | File | What it is | Time | Filament |
