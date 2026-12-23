@@ -85,5 +85,9 @@ The GitHub runners still build and check things. They just don't deploy anything
 Much faster, much more granular deployments on k3s. Less churn in the environment. I get to
 keep my Helm configuration. What's not to love?
 
+## Closing
+
+Next up: why I rebuild other people's container images, and the registry I set up to hold them.
+
 [Flux]: https://fluxcd.io/
 [Helmfile]: https://github.com/helmfile/helmfile

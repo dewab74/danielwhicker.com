@@ -188,7 +188,7 @@ free.
 [Tailscale] runs on both DNS servers. Each one advertises my home networks and can act as
 an exit node, so either one can do the job.
 
-## Next up: boxes nobody can scribble on
+## On the drawing board: boxes nobody can scribble on
 
 The plan is to move these hosts to ephemeral, read-only VMs. I've been looking at [openSUSE
 MicroOS], SUSE's tiny variant with a read-only root. Instead of looking after each one, I'd
@@ -197,6 +197,11 @@ replace it, and an uninvited guest would find very little to hang on to.
 The bastions go a step further and become ephemeral containers on those hosts. They'll allow
 SSH proxying and nothing else, with no shell at all. `ssh -J` never needed a shell on the
 jump host, so the command up there should carry on working.
+
+## Closing
+
+Next time it's back inside for part two of k3s: storage, Postgres without being a DBA, upgrades
+and getting it all back.
 
 [Caddy]: https://caddyserver.com/
 [CrowdSec]: https://www.crowdsec.net/

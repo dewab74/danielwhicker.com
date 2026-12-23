@@ -228,11 +228,15 @@ markdown document that lives in git. In short:
 5. Let Flux put the apps back.
 6. Restore the databases from their backups.
 
-The etcd and database restores have both been rehearsed. How I ended up on Flux is a story
-for the next post.
+The etcd and database restores have both been rehearsed.
 
 None of this is the fun part. It's the reason the fun part takes an afternoon instead of a
 weekend.
+
+## Closing
+
+How I ended up on Flux is a story for the next post. It starts with a one-line fix and thirty-odd
+apps.
 
 ## Links
 

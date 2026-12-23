@@ -148,6 +148,10 @@ cover renovations and furniture layout too.
 It took an evening and the next morning, plus a few fixes later. After 26 years I finally have
 floor plans, and when I tap the lamp, the lamp turns on.
 
+## Closing
+
+Next up is getting the lights and fans to look after themselves, with three dogs who don't help.
+
 [r/homeassistant]: https://www.reddit.com/r/homeassistant/
 [Magicplan]: https://www.magicplan.app/
 [USD]: https://openusd.org/

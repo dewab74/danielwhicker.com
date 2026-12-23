@@ -79,12 +79,30 @@ a small pool on my own network.
 
 ## The front door
 
-[NGINX Ingress Controller] takes web traffic and sends it to the right app. This is F5's
-controller, not the community `ingress-nginx`, which [was retired][retirement] in March
-2026\. The names are close enough to cause a moment of panic.
+My requirements are a tool that works natively with [cert-manager] (and [step-issuer]),
+[external-dns] and friends. I've tried [Contour] (with Envoy), [Traefik] (which I do use on my
+Docker hosts) and [Caddy][caddy-ingress] (which I use for my edge proxies). I should probably
+re-evaluate my NGINX ingress at some point soon, but it's what I use now. I may even consider
+consolidating on one platform for all my use cases (one ring to rule them all?).
 
-I run two of them with `externalTrafficPolicy: Local`, so apps see the real address of
-whoever's calling.
+To be clear, mine is F5's [NGINX Ingress Controller], not the community `ingress-nginx`, which
+[was retired][retirement] in March 2026. The names are close enough to cause a moment of panic. I
+run two of them with `externalTrafficPolicy: Local`, so apps see the real address of whoever's
+calling.
+
+Here's how they look from inside Kubernetes:
+
+- NGINX Ingress Controller. Pro: plain Ingress works, so Helm charts and my cert-manager
+  annotations do too. Con: active health checks and some other features want the paid NGINX Plus,
+  and Gateway API is a separate product.
+- Contour. Pro: a CNCF project that speaks Ingress, its own HTTPProxy and Gateway API, and
+  external-dns can read HTTPProxy. Con: cert-manager can't, so every HTTPProxy needs a Certificate
+  written by hand. There's also Envoy to run alongside it.
+- Traefik. Pro: Ingress, its own IngressRoute and Gateway API, it can read the old `ingress-nginx`
+  annotations and I already know it. Con: use IngressRoute and you're writing Certificates by
+  hand, and external-dns has to be told the target address.
+- Caddy. Pro: HTTPS is automatic and the config is short. Con: its ingress controller still calls
+  itself a work in progress, only does Ingress and is built around managing certificates itself.
 
 ## This is the way (eventually)
 
@@ -107,6 +125,13 @@ services and writes the records into Technitium over RFC 2136, signed with a key
 to `sync`, so it also cleans up after things I delete. It marks what it owns with a TXT
 record and leaves everything else alone, which is important when the zone also has all your
 hand-made records in it.
+
+Technitium doesn't run in the cluster. It's in containers on two hosts, a primary (dns01) and a
+secondary (dns02), right next to Kea, which hands out addresses and registers those names with
+Technitium too. So between external-dns and Kea, I don't type many records anymore.
+
+The rest of that story, including why I didn't just run Pi-hole, is in
+[DNS, DHCP and the plumbing]({{ '/2026/12/homelab-infrastructure-dns-dhcp/' | relative_url }}).
 
 ## Certificates
 
@@ -257,8 +282,103 @@ the new password, but the database is still expecting the old one, and now the a
 out. That takes some additional work, like having the same job change it in the database
 too.
 
-That's an app with an address, a name, a certificate and its secrets. Part two is about
-keeping it alive: storage, Postgres, deploys, upgrades and getting it all back.
+## Putting It All Together
+
+Here's how that looks in one of my own Helm charts, trimmed and with the names changed. The
+ingress gets the certificate and the DNS record:
+
+{% raw %}
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  annotations:
+    # cert-manager: get a certificate from step-ca
+    cert-manager.io/issuer: step-cluster-issuer
+    cert-manager.io/issuer-kind: StepClusterIssuer
+    cert-manager.io/issuer-group: certmanager.step.sm
+    # external-dns: write the DNS record
+    external-dns.alpha.kubernetes.io/hostname: {{ .Values.ingress.hostname }}
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - {{ .Values.ingress.hostname }}
+      secretName: app-tls
+  rules:
+    - host: {{ .Values.ingress.hostname }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  name: http
+```
+
+{% endraw %}
+
+The deployment asks Reloader to watch its secret and my CA, and mounts both:
+
+{% raw %}
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  annotations:
+    # Reloader: restart when the secret or the CA bundle changes
+    secret.reloader.stakater.com/reload: {{ .Values.vault.secretName | quote }}
+    configmap.reloader.stakater.com/reload: "homelab-ca-public"
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          env:
+            - name: SECRET_KEY # from Vault, by way of the operator
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.vault.secretName }}
+                  key: SECRET_KEY
+            - name: SSL_CERT_FILE # public roots plus mine
+              value: /etc/homelab-ca/ca-certificates.crt
+          volumeMounts:
+            - name: ca
+              mountPath: /etc/homelab-ca
+      volumes:
+        - name: ca
+          configMap:
+            name: homelab-ca-public
+```
+
+{% endraw %}
+
+And the only part I change from one environment to the next lives in the values:
+
+```yaml
+ingress:
+  hostname: app.example.com
+vault:
+  secretName: app-vault
+```
+
+One gotcha: newer versions of `external-dns` dropped `.alpha` from that prefix. Mine still reads
+the old one because I turned on `--enable-legacy-annotation-prefix`, so if you're starting fresh,
+use `external-dns.kubernetes.io/`.
+
+## Closing
+
+That's an app with an address, a name, a certificate and its secrets. Part two is about keeping it
+alive: storage, Postgres, deploys, upgrades and getting it all back.
+
+Before that, though, a detour outside: how I reach my stuff when I'm not home, without letting
+everybody else in.
 
 ## Links
 
@@ -269,7 +389,9 @@ keeping it alive: storage, Postgres, deploys, upgrades and getting it all back.
 - [cert-manager], [step-issuer] and [trust-manager]
 - [Vault Secrets Operator] and [Reloader]
 
+[caddy-ingress]: https://github.com/caddyserver/ingress
 [cert-manager]: https://cert-manager.io/
+[Contour]: https://projectcontour.io/
 [external-dns]: https://github.com/kubernetes-sigs/external-dns
 [Gateway API]: https://gateway-api.sigs.k8s.io/
 [HashiCorp Vault]: https://developer.hashicorp.com/vault
@@ -281,5 +403,6 @@ keeping it alive: storage, Postgres, deploys, upgrades and getting it all back.
 [Reloader]: https://github.com/stakater/Reloader
 [retirement]: https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/
 [step-issuer]: https://github.com/smallstep/step-issuer
+[Traefik]: https://traefik.io/traefik/
 [trust-manager]: https://cert-manager.io/docs/trust/trust-manager/
 [Vault Secrets Operator]: https://developer.hashicorp.com/vault/docs/platform/k8s/vso

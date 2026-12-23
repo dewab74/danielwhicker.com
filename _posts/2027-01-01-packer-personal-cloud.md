@@ -217,6 +217,11 @@ Nuclei is OK if anything medium or worse has been accepted and the date hasn't p
 Ansible clones lab VMs from the templates, cloud-init does the personal touches, and
 the VMs get torn down when I'm done with them.
 
+## Closing
+
+Next up is what's under the k3s hood, and what it takes to give an app an address, a name, a
+certificate and its secrets.
+
 [Nuclei]: https://github.com/projectdiscovery/nuclei
 [OpenSCAP]: https://www.open-scap.org/
 [homelab-packer]: https://github.com/dewab-org/homelab-packer

@@ -407,6 +407,11 @@ pickier, and won't publish with a high or critical that has a fix.)
 
 That said, the numbers are a lot smaller than they were, which I'll happily take.
 
+## Closing
+
+Next time, something with fewer CVEs: a Home Assistant floor plan for a house I've never seen a
+floor plan of.
+
 ## Links
 
 - [Harbor]

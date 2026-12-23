@@ -457,6 +457,10 @@ switch:
       name: Engineering mode
 ```
 
+## Closing
+
+Next time, one from the archives: getting your TripIt plans into your calendar.
+
 [Akamatis mmWave presence sensors]: https://www.amazon.com/dp/B0GKZ18Q86?tag=kellywhickerc-20
 [Bermuda]: https://github.com/agittins/bermuda
 [Private BLE Device]: https://www.home-assistant.io/integrations/private_ble_device/

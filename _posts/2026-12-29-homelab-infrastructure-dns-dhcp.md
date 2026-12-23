@@ -151,6 +151,11 @@ rpi-usbip is my print and scan server, where [CUPS] shares the Dell laser printe
 [AirSane] shares the USB scanner. The last one runs [Batocera] for arcade and retro games. Critical
 infrastructure, obviously.
 
+## Closing
+
+Next up is my own personal cloud provider (population: me), where Packer rebuilds my VM templates
+every week so I don't have to.
+
 [AirSane]: https://github.com/SimulPiscator/AirSane
 [AWX]: https://github.com/ansible/awx
 [Batocera]: https://batocera.org/
