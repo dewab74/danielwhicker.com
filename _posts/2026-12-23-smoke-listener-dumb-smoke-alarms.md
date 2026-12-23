@@ -1,6 +1,7 @@
 ---
 layout: post
 date: 2026-12-23 09:00:00 -0600
+last_edited: 2026-12-23
 title: "Making dumb smoke alarms smart without touching them"
 description: "Preliminary. An ESP32 and a microphone that listen for the smoke and CO alarms already in the house, and tell Home Assistant."
 accent: automation
@@ -107,6 +108,15 @@ Wi-Fi signal, uptime, the last restart reason and a status light you can turn of
 there it's an ordinary automation. A notification on my phone is the bar, and the OneLink
 never cleared it.
 
+<figure class="figure-narrow">
+<img src="{{ '/assets/img/smoke-listener/ha-device.png' | relative_url }}"
+  width="807" height="1512"
+  alt="The upstairs listener's page in Home Assistant. CO and smoke alarm sensors both read
+  Clear, the status light is on, and the diagnostics show the microphone OK and the listener
+  connected.">
+<figcaption>A listener in Home Assistant on a quiet day.</figcaption>
+</figure>
+
 ## Testing it without burning anything
 
 Triggering each alarm over and over is no way to test anything. It's more likely to get me
@@ -128,6 +138,14 @@ Testing went in layers:
 4. **Household noise.** 157 recordings, three hours of it, with no false alarms. Before
    that, steady beeping passed for smoke and a cricket passed for CO. A cricket!
 5. **Real alarms.** A Kidde S9440 and an X-Sense SC07.
+
+<figure>
+<img src="{{ '/assets/img/smoke-listener/ha-detected.png' | relative_url }}"
+  width="874" height="566"
+  alt="Home Assistant's activity list for the upstairs listener. The smoke alarm and then the CO
+  alarm change to Detected, and about a minute later both change to Clear.">
+<figcaption>During testing, it hears smoke and CO, then gives the all clear.</figcaption>
+</figure>
 
 The automated tests, 78 of them now, run before every commit.
 
