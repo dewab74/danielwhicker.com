@@ -496,6 +496,24 @@ main {
     margin-inline: auto;
 }
 
+/* A small figure with the text running round it. Too cramped on a phone, so it centres there. */
+.post-body .figure-float {
+    max-width: 18rem;
+    margin-inline: auto;
+}
+
+@media (min-width: 560px) {
+    .post-body .figure-float {
+        float: right;
+        width: 42%;
+        margin: 0 0 var(--spacing-md) var(--spacing-xl);
+    }
+
+    .post-body .figure-float ~ h2 {
+        clear: both;
+    }
+}
+
 .recording {
     margin: var(--spacing-xl) 0;
 }

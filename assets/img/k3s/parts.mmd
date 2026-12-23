@@ -1,0 +1,24 @@
+block-beta
+%% padding: 16
+  columns 5
+  app("A new app shows up"):5
+  n("NGINX<br/>routes to it") d("external-dns<br/>names it") c("cert-manager<br/>certifies it") v("Vault Secrets<br/>Operator") t("trust-manager<br/>vouches")
+  m("MetalLB<br/>address") dns("Technitium<br/>DNS record") ca("step-ca<br/>signature") vault("Vault<br/>secrets") b("CA bundle<br/>to mount")
+  app --> n
+  app --> d
+  app --> c
+  app --> v
+  app --> t
+  n --> m
+  d --> dns
+  c --> ca
+  v --> vault
+  t --> b
+  classDef top fill:@cp@,stroke:@cp@,color:@on@
+  classDef op fill:@wk@,stroke:@wk@,color:@on@
+  classDef dest fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  class app top
+  class n,d,c,v,t op
+  class m,b dest
+  classDef ext fill:@panel@,stroke:@cp@,color:@text@,stroke-width:2px,stroke-dasharray:6 4
+  class dns,ca,vault ext

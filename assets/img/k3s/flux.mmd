@@ -1,0 +1,13 @@
+block-beta
+%% padding: 16
+  columns 4
+  push("git push") flux("Flux<br/>checks every minute") hr("HelmRelease<br/>for that app") pods("Running<br/>app")
+  push --> flux
+  flux --> hr
+  hr --> pods
+  classDef top fill:@cp@,stroke:@cp@,color:@on@
+  classDef op fill:@wk@,stroke:@wk@,color:@on@
+  classDef dest fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  class push top
+  class flux,hr op
+  class pods dest
