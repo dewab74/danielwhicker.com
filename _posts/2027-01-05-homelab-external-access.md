@@ -22,12 +22,13 @@ between it and the inside.
 <source media="(prefers-color-scheme: dark)"
   srcset="{{ '/assets/img/homelab/edge-dark.svg' | relative_url }}">
 <img src="{{ '/assets/img/homelab/edge-light.svg' | relative_url }}"
-  width="720" height="430" loading="lazy"
-  alt="A flow chart of the three ways in. From the internet, traffic passes the OPNsense firewall
-  with its blocklists, CrowdSec and Suricata, to one of two floating addresses, one for the web
-  and one for SSH. Each is backed by an active and a standby machine, two proxies and two
-  bastions, which reach published services and inside hosts. Separately, a device away from home
-  uses Tailscale through dns01 and dns02 to the home networks.">
+  width="720" height="431" loading="lazy"
+  alt="A flow chart of the three ways in. From the internet, traffic passes the OPNsense
+  firewall with its geoblocking, blocklists, CrowdSec and Suricata, to one of two floating
+  addresses, one for the web and one for SSH. Each is backed by an active and a standby
+  machine, two proxies and two bastions, which reach published services and inside hosts.
+  Separately, a device away from home uses Tailscale through dns01 and dns02 to the home
+  networks.">
 </picture>
 <figcaption>Three ways in. Please wipe your feet. Dashed lines are the understudies.</figcaption>
 </figure>
@@ -70,10 +71,11 @@ name at one machine and you've quietly built failover that nobody uses.
 ## The reverse proxies
 
 The proxies run [Caddy] in Docker. I build my own image because I want a rate limiting
-module that the stock one doesn't have. GitHub Actions builds it, [Trivy] scans it, and the
-DMZ hosts just pull the result. Nothing gets compiled out on the porch. The container has a
-read-only filesystem, drops every capability except the one it needs to listen on a low
-port, and can't gain new ones.
+module that the stock one doesn't have. GitHub Actions rebuilds it every week, and [Trivy]
+won't let it publish with a high or critical CVE that has a fix available. The DMZ hosts
+just pull the result. Nothing gets compiled out on the porch. The container has a read-only
+filesystem, drops every capability except the one it needs to listen on a low port, and
+can't gain new ones.
 
 Certificates come from [Let's Encrypt] using the TLS-ALPN challenge, which only needs the
 normal HTTPS port. Public DNS lives at GoDaddy, and every published service gets its own
@@ -149,17 +151,27 @@ Not much. From the DMZ toward the inside, the firewall allows DNS, logging and t
 services being published, and drops the rest. Only the bastions can open SSH inward,
 because that's their whole job. The proxies can't.
 
-The firewall also has opinions before anything gets that far. It blocks some parts of the
-world outright, drops addresses on public lists of scanners, and runs [CrowdSec], with
-[Suricata] watching the traffic. CrowdSec is keen. It once decided the fallout from a
-firewall reboot was a port scan and banned a website I use for hours.
+The firewall also has opinions before anything gets that far. The edge is geoblocked
+heavily, so big chunks of the planet never make it to the front door. It also drops
+addresses on public lists of scanners and runs [CrowdSec], with [Suricata] watching the
+traffic. CrowdSec is keen. It once decided the fallout from a firewall reboot was a port
+scan and banned a website I use for hours.
+
+## Somebody reads the logs
+
+Everything gets logged, and the logs go off the box right away. Collecting logs is the easy
+part. I'm not going to read them over coffee, so they get triaged every morning. Scripts
+boil the logs and the firewall events down to what's new, what's noisy and what's gone
+quiet, and post it to Matrix, with an AI agent helping to explain the odd ones. It can
+recommend things. It can't change anything.
 
 ## Keeping it swept
 
-These four VMs are assumed to be the first thing anybody gets into. They start from my
-[Packer templates]({{ '/2027/01/packer-personal-cloud/' | relative_url }}), lose everything
-they don't need, and run SELinux, a default-deny `firewalld`, `auditd` and my CIS-flavored
-hardening. Logs go off the box right away.
+These four VMs are assumed to be the first thing anybody gets into, so they're built from
+hardened images out of my
+[Packer templates]({{ '/2027/01/packer-personal-cloud/' | relative_url }}). They lose everything
+they don't need and run SELinux, a default-deny `firewalld`, `auditd` and my CIS-flavored
+hardening.
 
 They patch themselves. They also reboot at night, but only if the partner is up and
 serving, and on staggered slots so a pair never goes down together. A daily scan looks for
@@ -176,12 +188,23 @@ free.
 [Tailscale] runs on both DNS servers. Each one advertises my home networks and can act as
 an exit node, so either one can do the job.
 
+## Next up: boxes nobody can scribble on
+
+The plan is to move these hosts to ephemeral, read-only VMs. I've been looking at [openSUSE
+MicroOS], SUSE's tiny variant with a read-only root. Instead of looking after each one, I'd
+replace it, and an uninvited guest would find very little to hang on to.
+
+The bastions go a step further and become ephemeral containers on those hosts. They'll allow
+SSH proxying and nothing else, with no shell at all. `ssh -J` never needed a shell on the
+jump host, so the command up there should carry on working.
+
 [Caddy]: https://caddyserver.com/
 [CrowdSec]: https://www.crowdsec.net/
 [fail2ban]: https://github.com/fail2ban/fail2ban
 [HashiCorp Vault]: https://developer.hashicorp.com/vault
 [keepalived]: https://www.keepalived.org/
 [Let's Encrypt]: https://letsencrypt.org/
+[openSUSE MicroOS]: https://microos.opensuse.org/
 [Suricata]: https://suricata.io/
 [Tailscale]: https://tailscale.com/
 [Trivy]: https://trivy.dev/
