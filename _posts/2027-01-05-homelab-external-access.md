@@ -6,7 +6,7 @@ description: "A DMZ with paired reverse proxies and SSH bastions, plus Tailscale
 accent: infrastructure
 tags: [homelab, networking, security]
 series: homelab
-series_part: 5
+series_part: 6
 ---
 
 ## The front porch

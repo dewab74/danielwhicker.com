@@ -50,3 +50,10 @@ profile:
   repo: dewab-org/profile
   note: >-
     Zsh on macOS and Linux. Clone it and run setup.py, which has a --dry-run.
+
+packer:
+  name: homelab-packer
+  repo: dewab-org/homelab-packer
+  note: >-
+    Packer templates for Proxmox. It expects my kind of plumbing (a secrets
+    manager, a private CA and a local mirror), so read it before you run it.

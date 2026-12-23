@@ -1,0 +1,19 @@
+block-beta
+  columns 3
+  t("Sunday, or a push<br/>to build files") b("Packer builds at<br/>a scratch ID") p("Patch it, then<br/>Ansible configures")
+  k("Check that it<br/>set itself up") c("Clone it, boot<br/>with cloud-init") s("SCAP audit<br/>(RHEL, Rocky)")
+  n("Nuclei scan<br/>(Linux)") w("Swap into the<br/>live template ID") l("Lab VMs: clone,<br/>use, destroy")
+  t --> b
+  b --> p
+  p --> s
+  s --> c
+  c --> k
+  k --> n
+  n --> w
+  w --> l
+  classDef build fill:@wk@,stroke:@wk@,color:@on@
+  classDef test fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  classDef ends fill:@cp@,stroke:@cp@,color:@on@
+  class b,p,s,w build
+  class c,k,n test
+  class t,l ends

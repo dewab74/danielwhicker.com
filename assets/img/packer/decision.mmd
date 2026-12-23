@@ -1,0 +1,21 @@
+block-beta
+  columns 2
+  a{{"Did it build?"}} x1("Keep the old one,<br/>tell me on Matrix")
+  b{{"SCAP clean?<br/>(RHEL, Rocky)"}} x2("Keep the old one,<br/>tell me on Matrix")
+  c{{"Did the clone<br/>set itself up?"}} x3("Keep the old one,<br/>tell me on Matrix")
+  d{{"Nuclei OK?<br/>(Linux)"}} x4("Keep the old one,<br/>tell me on Matrix")
+  ok("Publish it") space
+  a -- "no" --> x1
+  b -- "no" --> x2
+  c -- "no" --> x3
+  d -- "no" --> x4
+  a -- "yes" --> b
+  b -- "yes" --> c
+  c -- "yes" --> d
+  d -- "yes" --> ok
+  classDef q fill:@vm@,stroke:@vm_edge@,color:@vm_text@
+  classDef good fill:@cp@,stroke:@cp@,color:@on@
+  classDef bad fill:@bar@,stroke:@vm_edge@,color:@bar_text@
+  class a,b,c,d q
+  class ok good
+  class x1,x2,x3,x4 bad

@@ -8,7 +8,7 @@ description: >-
 accent: infrastructure
 tags: [homelab, kubernetes, k3s, flux, gitops, helmfile]
 series: homelab
-series_part: 6
+series_part: 7
 ---
 
 ## Change one thing, check everything
