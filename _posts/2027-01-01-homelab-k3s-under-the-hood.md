@@ -1,12 +1,12 @@
 ---
 layout: post
-date: 2027-01-21 09:00:00 -0600
+date: 2027-01-01 09:00:00 -0600
 title: "Homelab: what's under the k3s hood"
 description: "Ingress, names, certificates, trust and secrets, and why each one is there."
 accent: infrastructure
 tags: [homelab, kubernetes, k3s, security]
 series: homelab
-series_part: 8
+series_part: 6
 ---
 
 A fresh [k3s] cluster will happily run your container. It won't give it a sensible name, a

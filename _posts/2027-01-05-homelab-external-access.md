@@ -6,7 +6,7 @@ description: "A DMZ with paired reverse proxies and SSH bastions, plus Tailscale
 accent: infrastructure
 tags: [homelab, networking, security]
 series: homelab
-series_part: 6
+series_part: 9
 ---
 
 I want to reach my stuff when I'm not home. So does everybody else on the internet. Most of

@@ -1,6 +1,6 @@
 ---
 layout: post
-date: 2027-01-14 09:00:00 -0600
+date: 2027-01-15 09:00:00 -0600
 title: "Homelab: from Helmfile to Flux"
 description: >-
   Every push used to send Helmfile through the whole cluster. Now Flux deploys each
@@ -8,7 +8,7 @@ description: >-
 accent: infrastructure
 tags: [homelab, kubernetes, k3s, flux, gitops, helmfile]
 series: homelab
-series_part: 7
+series_part: 8
 ---
 
 ## Change one thing, check everything

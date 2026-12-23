@@ -1,12 +1,12 @@
 ---
 layout: post
-date: 2027-02-04 09:00:00 -0600
+date: 2027-01-08 09:00:00 -0600
 title: "Homelab: keeping k3s alive"
 description: "Storage, Postgres, deploys, logins, upgrades and getting it all back."
 accent: infrastructure
 tags: [homelab, kubernetes, k3s, security]
 series: homelab
-series_part: 9
+series_part: 7
 ---
 
 [Part one]({{ '/2027/01/homelab-k3s-under-the-hood/' | relative_url }}) got an app onto the
@@ -228,9 +228,8 @@ markdown document that lives in git. In short:
 5. Let Flux put the apps back.
 6. Restore the databases from their backups.
 
-The etcd and database restores have both been rehearsed. For why I moved to Flux in the first
-place, there's
-[another post]({{ '/2027/01/helmfile-to-flux/' | relative_url }}).
+The etcd and database restores have both been rehearsed. How I ended up on Flux is a story
+for the next post.
 
 None of this is the fun part. It's the reason the fun part takes an afternoon instead of a
 weekend.
